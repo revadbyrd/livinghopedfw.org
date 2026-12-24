@@ -1,0 +1,13 @@
+{
+  "name": "livinghopedfw.org",
+  "version": "0.0.0",
+  "private": true,
+  "dependencies": {
+    "@astryxdesign/core": "^0.7.35",
+    "@astryxdesign/theme-neutral": "^0.7.35",
+    "@stylexjs/stylex": "^0.19.2"
+  },
+  "devDependencies": {
+    "@astryxdesign/cli": "^0.7.35"
+  }
+}
