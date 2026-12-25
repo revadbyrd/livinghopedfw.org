@@ -14,5 +14,8 @@ npm run theme               # after editing src/theme/livingHope.ts
 - Pages are in `src/pages/`. The privacy statement and terms are in `src/content/`, copied word for word from the DNN site.
 - `public/_redirects` sends the DNN site's addresses to the new ones.
 - `wrangler.jsonc` is the Cloudflare Workers setup. Nothing is deployed yet.
-- The Feeding Hope form saves to the `feeding_hope_submissions` table in Supabase. The table is defined in `supabase/migrations/`. The Submit button stays off until the two settings in `.env.example` are filled in.
-- Visitors can add a submission but never read one. Never put a Supabase secret key in this repository.
+- The Feeding Hope form saves to the `feeding_hope_submissions` table in Supabase. `supabase/migrations/` defines that table, the `staff` table, and what each role may do.
+- `/records` is where staff and clients sign in, with a code sent to their email.
+- `supabase/tests/roles.sql` checks every role's permissions and undoes its own changes. Run it after changing a rule.
+- Keep "Confirm email" turned on in the Supabase sign-in settings. Staff roles depend on it.
+- Never put a Supabase secret key, or anyone's personal details, in this repository. It is public.

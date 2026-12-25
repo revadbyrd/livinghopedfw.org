@@ -1,8 +1,10 @@
-const url = import.meta.env.VITE_SUPABASE_URL;
-const key = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
+// Both values are public by design: they ship to every visitor's browser. The
+// table's rules decide what a visitor may do. Never put a secret key here.
+export const SUPABASE_URL = 'https://wvvzqwasgrbiwzsezoso.supabase.co';
+export const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_s5lo3JxHnQ3mRhpqGHCNLA_ed1yue3Y';
 
-/** False until the Supabase settings in .env.example are filled in, and in the one-file preview. */
-export const canSubmit = Boolean(url && key) && import.meta.env.MODE !== 'artifact';
+/** The one-file preview cannot reach the database. */
+export const isPreview = import.meta.env.MODE === 'artifact';
 
 export type Submission = {
   first_name: string;
@@ -19,12 +21,16 @@ export type Submission = {
   dietary_notes: string | null;
 };
 
-/** Adds a row to feeding_hope_submissions. Throws if it was not saved. */
+/** Adds a visitor's form to the table. Throws if it was not saved. */
 export async function submitFeedingHope(submission: Submission) {
-  const response = await fetch(`${url}/rest/v1/feeding_hope_submissions`, {
+  const response = await fetch(`${SUPABASE_URL}/rest/v1/feeding_hope_submissions`, {
     method: 'POST',
     // return=minimal: visitors may add a row but not read it back.
-    headers: {apikey: key, 'Content-Type': 'application/json', Prefer: 'return=minimal'},
+    headers: {
+      apikey: SUPABASE_PUBLISHABLE_KEY,
+      'Content-Type': 'application/json',
+      Prefer: 'return=minimal',
+    },
     body: JSON.stringify(submission),
     signal: AbortSignal.timeout(20_000),
   });

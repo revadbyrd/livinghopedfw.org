@@ -10,6 +10,7 @@ import {Legal, type Block} from './pages/Legal';
 
 // Loaded only when opened: the form controls and the drawing library are heavy.
 const FeedingHopeSignup = lazy(() => import('./pages/FeedingHopeSignup'));
+const Records = lazy(() => import('./pages/Records'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 
 function ScrollToRoute() {
@@ -46,6 +47,7 @@ export function App() {
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/feeding-hope-signup" element={<FeedingHopeSignup />} />
+            <Route path="/records" element={<Records />} />
             <Route path="/events" element={<Events />} />
             <Route path="/privacy" element={<Legal title="Privacy Statement" blocks={privacy as Block[]} />} />
             <Route path="/terms" element={<Legal title="Terms of Use" blocks={terms as Block[]} />} />
@@ -56,9 +58,10 @@ export function App() {
       <footer className="site-footer">
         <div className="wrap site-footer-row">
           <p>Copyright {new Date().getFullYear()} by Living Hope Services, Inc.</p>
-          <nav aria-label="Legal">
+          <nav aria-label="More">
             <Link to="/privacy">Privacy Statement</Link>
             <Link to="/terms">Terms of Use</Link>
+            <Link to="/records">Sign in</Link>
           </nav>
         </div>
       </footer>

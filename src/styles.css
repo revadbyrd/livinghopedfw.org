@@ -125,7 +125,7 @@ a:focus-visible { outline: 3px solid var(--color-green); outline-offset: 3px; }
 .promoting li p { padding-top: var(--space-sm); font: 700 1.625rem/1.2 var(--font-display); }
 
 /* Inner pages */
-.page { display: grid; justify-items: start; gap: var(--space-lg); padding-block: var(--space-2xl) var(--space-section); }
+.page { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: start; gap: var(--space-lg); padding-block: var(--space-2xl) var(--space-section); }
 .page > * { max-width: 56rem; }
 .legal { gap: var(--space-md); }
 .legal h2 { padding-top: var(--space-lg); font-size: 1.625rem; }
@@ -139,6 +139,19 @@ a:focus-visible { outline: 3px solid var(--color-green); outline-offset: 3px; }
 .fields { display: grid; align-items: start; gap: var(--space-md); }
 .two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+/* Records */
+.page.records > *, .records .staff > * { max-width: none; width: 100%; }
+.records-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-md); }
+.sign-in { display: grid; gap: var(--space-md); }
+.records > .sign-in { max-width: 28rem; }
+dialog h2 { font-size: 1.5rem; }
+.record { padding: 0 var(--space-lg) var(--space-lg); }
+.record dl { display: grid; gap: var(--space-md); margin: 0; }
+.record dt { color: var(--color-ink-soft); }
+.record dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.staff { display: grid; gap: var(--space-md); padding-top: var(--space-xl); }
+.staff-add { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)) auto; align-items: end; gap: var(--space-md); }
 
 .drawing {
   --hairline-plate: var(--color-paper);
@@ -157,6 +170,6 @@ a:focus-visible { outline: 3px solid var(--color-green); outline-offset: 3px; }
   .mission-row, .program, .program-flipped { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
   .mission-row img { max-width: 13rem; }
   .program img { order: -1; max-width: 13rem; justify-self: start; }
-  .promoting ul, .two, .three { grid-template-columns: minmax(0, 1fr); }
+  .promoting ul, .two, .three, .staff-add { grid-template-columns: minmax(0, 1fr); }
   .site-header nav { gap: 0 var(--space-md); font-size: 1rem; }
 }
