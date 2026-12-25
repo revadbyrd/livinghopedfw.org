@@ -75,11 +75,13 @@ create policy "Administrators remove other staff"
 
 -- Submissions -----------------------------------------------------------------
 
+-- Each row is one form as it was sent, not a client: sending the form does not make
+-- someone a client. Client records, shared by all programs, can be a table of their own.
 create table public.feeding_hope_submissions (
   id bigint generated always as identity primary key,
   submitted_at timestamptz not null default now(),
-  -- The client who owns the record. Empty when it was sent without signing in or added by staff.
-  client_id uuid default (case when private.staff_role() is null then auth.uid() end)
+  -- The sign-in that sent the form. Empty when it was sent without signing in or added by staff.
+  account_id uuid default (case when private.staff_role() is null then auth.uid() end)
     references auth.users (id) on delete set null,
   first_name text not null check (length(btrim(first_name)) between 1 and 30),
   middle_name text check (length(middle_name) <= 30),
@@ -95,11 +97,11 @@ create table public.feeding_hope_submissions (
   dietary_notes text check (length(dietary_notes) <= 1000)
 );
 
-create index on public.feeding_hope_submissions (client_id);
+create index on public.feeding_hope_submissions (account_id);
 
 alter table public.feeding_hope_submissions enable row level security;
 
--- Column lists leave out id, submitted_at and client_id, so nobody can set them.
+-- Column lists leave out id, submitted_at and account_id, so nobody can set them.
 revoke all on public.feeding_hope_submissions from public, anon, authenticated;
 grant insert (
   first_name, middle_name, last_name, address_line_1, address_line_2, city, state,
@@ -113,27 +115,27 @@ grant select, delete on public.feeding_hope_submissions to authenticated;
 
 create policy "Website visitors submit the form"
   on public.feeding_hope_submissions for insert to anon
-  with check (client_id is null);
+  with check (account_id is null);
 
 create policy "Staff see every record, clients see their own"
   on public.feeding_hope_submissions for select to authenticated
   using (
     (select private.staff_role()) is not null
-    or client_id = (select auth.uid())
+    or account_id = (select auth.uid())
   );
 
 create policy "Everyone but reporters adds records"
   on public.feeding_hope_submissions for insert to authenticated
   with check (
     (select private.staff_role()) in ('administrator', 'assistant', 'executive')
-    or ((select private.staff_role()) is null and client_id = (select auth.uid()))
+    or ((select private.staff_role()) is null and account_id = (select auth.uid()))
   );
 
 create policy "Administrators and assistants update all, clients their own"
   on public.feeding_hope_submissions for update to authenticated
   using (
     (select private.staff_role()) in ('administrator', 'assistant')
-    or ((select private.staff_role()) is null and client_id = (select auth.uid()))
+    or ((select private.staff_role()) is null and account_id = (select auth.uid()))
   );
 
 create policy "Administrators delete records"

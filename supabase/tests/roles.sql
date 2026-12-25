@@ -66,7 +66,7 @@ begin
     perform pg_temp.expect(p.who, 'add', pg_temp.attempt(add_record), '1');
     perform pg_temp.expect(p.who, 'see', pg_temp.attempt('select 1 from public.feeding_hope_submissions'), '1');
     perform pg_temp.expect(p.who, 'update', pg_temp.attempt('update public.feeding_hope_submissions set city = ''Irving'''), '1');
-    perform pg_temp.expect(p.who, 'take over', pg_temp.attempt('update public.feeding_hope_submissions set client_id = null'), 'denied');
+    perform pg_temp.expect(p.who, 'take over', pg_temp.attempt('update public.feeding_hope_submissions set account_id = null'), 'denied');
     perform pg_temp.expect(p.who, 'delete', pg_temp.attempt('delete from public.feeding_hope_submissions'), '0');
     perform pg_temp.expect(p.who, 'staff list', pg_temp.attempt('select 1 from public.staff'), '0');
     perform pg_temp.expect(p.who, 'make self staff', pg_temp.attempt(add_staff), 'denied');
