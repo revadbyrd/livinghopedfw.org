@@ -135,6 +135,7 @@ a:focus-visible { outline: 3px solid var(--color-green); outline-offset: 3px; }
 .signup > button { justify-self: start; }
 .signup fieldset { display: grid; gap: var(--space-md); margin: 0; padding: 0; border: 0; min-width: 0; }
 .signup legend { padding: 0 0 var(--space-md); font-size: 1.5rem; }
+.trap { position: absolute; left: -9999px; }
 .fields { display: grid; align-items: start; gap: var(--space-md); }
 .two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
