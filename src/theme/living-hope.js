@@ -92,8 +92,8 @@ export const livingHopeTheme = {
     "--_astryx-pre-tempo-duration-slow": "700ms",
     "--_astryx-pre-tempo-duration-slow-max": "935ms",
     "--_astryx-motion-tempo": "1",
-    "--font-family-body": "\"Figtree Variable\", system-ui, sans-serif",
-    "--font-family-heading": "\"Faustina Variable\", Georgia, serif",
+    "--font-family-body": "\"Segoe UI\", Selawik, system-ui, sans-serif",
+    "--font-family-heading": "\"Londrina Solid\", Segoe UI, Selawik, sans-serif",
     "--font-family-code": "ui-monospace, \"SF Mono\", Monaco, Consolas, \"Liberation Mono\", \"Courier New\", monospace",
     "--color-syntax-keyword": "light-dark(#6b187c, #efa8ff)",
     "--color-syntax-string": "light-dark(#0b5615, #a4d6a3)",
@@ -633,12 +633,12 @@ export const livingHopeTheme = {
         "ratio": 1.2
       },
       "body": {
-        "family": "Figtree Variable",
-        "fallbacks": "system-ui, sans-serif"
+        "family": "Segoe UI",
+        "fallbacks": "Selawik, system-ui, sans-serif"
       },
       "heading": {
-        "family": "Faustina Variable",
-        "fallbacks": "Georgia, serif",
+        "family": "Londrina Solid",
+        "fallbacks": "Segoe UI, Selawik, sans-serif",
         "weights": {
           "3": "bold",
           "4": "bold"

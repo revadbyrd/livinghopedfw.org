@@ -4,16 +4,23 @@
 @import '@astryxdesign/core/astryx.css';
 @import './theme/living-hope.css';
 
+/* Shown only where Segoe UI is not installed. Segoe UI itself may not be served. */
 @font-face {
-  font-family: 'Faustina Variable';
-  src: url('@fontsource-variable/faustina/files/faustina-latin-wght-normal.woff2') format('woff2');
-  font-weight: 300 800;
+  font-family: 'Selawik';
+  src: url('@fontsource/selawik/files/selawik-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
   font-display: swap;
 }
 @font-face {
-  font-family: 'Figtree Variable';
-  src: url('@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2') format('woff2');
-  font-weight: 300 900;
+  font-family: 'Selawik';
+  src: url('@fontsource/selawik/files/selawik-latin-600-normal.woff2') format('woff2');
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Selawik';
+  src: url('@fontsource/selawik/files/selawik-latin-700-normal.woff2') format('woff2');
+  font-weight: 700;
   font-display: swap;
 }
 @font-face {
@@ -42,10 +49,10 @@
   --color-yellow: #fcd80c;
   --color-yellow-hover: #fde76a;
   --color-rule: oklch(86% 0.02 150);
-  --font-display: 'Faustina Variable', Georgia, serif;
+  --font-display: 'Londrina Solid', 'Segoe UI', 'Selawik', sans-serif;
   /* Only for the name set beside the tree. */
-  --font-brand: 'Londrina Solid', 'Figtree Variable', sans-serif;
-  --font-body: 'Figtree Variable', system-ui, sans-serif;
+  --font-brand: 'Londrina Solid', 'Segoe UI', 'Selawik', sans-serif;
+  --font-body: 'Segoe UI', 'Selawik', system-ui, sans-serif;
   --space-xs: 0.5rem;
   --space-sm: 0.75rem;
   --space-md: 1rem;
@@ -74,15 +81,17 @@ h1, h2, h3, legend {
   margin: 0;
   color: inherit;
   font-family: var(--font-display);
-  font-weight: 700;
+  /* Londrina Solid has no bold; its regular weight is already heavy. */
+  font-weight: 400;
+  font-synthesis-weight: none;
   line-height: 1.08;
-  letter-spacing: -0.015em;
+  letter-spacing: 0.005em;
   text-wrap: balance;
   overflow-wrap: break-word;
   min-width: 0;
 }
-h1 { font-size: clamp(2.5rem, 5vw, 4rem); }
-h2 { font-size: clamp(2.125rem, 4vw, 3.25rem); }
+h1 { font-size: clamp(2.75rem, 5.5vw, 4.5rem); }
+h2 { font-size: clamp(2.375rem, 4.4vw, 3.625rem); }
 h3 { font-size: clamp(1.75rem, 3vw, 2.5rem); }
 p { margin: 0; color: inherit; font-size: inherit; line-height: inherit; max-width: var(--measure); text-wrap: pretty; }
 img { display: block; max-width: 100%; height: auto; }
@@ -138,8 +147,8 @@ a:focus-visible, .banner button:focus-visible { outline: 3px solid var(--color-g
 /* The slide going out stays in sight until it has left. */
 .slide.is-leaving { transition: transform 0.9s cubic-bezier(0.65, 0, 0.35, 1), visibility 0s 0.9s; }
 .slide-text { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: var(--space-2xl) clamp(2rem, 5vw, 5rem) var(--space-2xl) max(var(--gutter), (100cqw - var(--width)) / 2); }
-.slide h2 { font-size: clamp(2.5rem, 5.2vw, 4.5rem); line-height: 1.02; }
-.slide p { max-width: 30rem; margin: 1.25rem 0 2rem; font-size: 1.25rem; line-height: 1.5; }
+.slide h2 { font-size: clamp(2.875rem, 6vw, 5.25rem); line-height: 1.02; }
+.slide p { text-wrap: balance; max-width: 30rem; margin: 1.25rem 0 2rem; font-size: 1.25rem; line-height: 1.5; }
 .slide-button { background: var(--color-yellow); color: var(--color-ink); }
 .slide-button:hover { background: var(--color-yellow-hover); }
 .on-gold .slide-button { background: var(--color-green-deep); color: #ffffff; }
@@ -162,13 +171,13 @@ a:focus-visible, .banner button:focus-visible { outline: 3px solid var(--color-g
 /* Programs */
 .programs { padding-block: var(--space-section); }
 .program-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2rem, 6vw, 5.5rem); padding-top: clamp(2rem, 4vw, 3.5rem); }
-.programs h3 { font-size: 2rem; line-height: 1.15; }
+.programs h3 { font-size: 2.25rem; line-height: 1.15; }
 .programs .actions { padding-top: 1.75rem; }
 .tagline { margin-block: var(--space-xs) var(--space-md); color: var(--color-green); font-weight: 600; }
 
 /* Events */
 .events { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: clamp(2rem, 6vw, 5.5rem); padding-block: clamp(3rem, 6vw, 5rem); }
-.events p { font: 700 1.75rem/1.2 var(--font-display); }
+.events p { font: 400 1.875rem/1.2 var(--font-display); }
 
 /* Inner pages */
 .page-head { display: grid; gap: var(--space-lg); padding-block: clamp(3rem, 6vw, 5rem); }

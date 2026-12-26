@@ -7,8 +7,8 @@ export const livingHopeTheme = defineTheme({
   name: 'living-hope',
   extends: neutralTheme,
   typography: {
-    body: {family: 'Figtree Variable', fallbacks: 'system-ui, sans-serif'},
-    heading: {family: 'Faustina Variable', fallbacks: 'Georgia, serif'},
+    body: {family: 'Segoe UI', fallbacks: 'Selawik, system-ui, sans-serif'},
+    heading: {family: 'Londrina Solid', fallbacks: 'Segoe UI, Selawik, sans-serif'},
   },
   tokens: {
     '--color-accent': ['#00713f', '#00713f'],

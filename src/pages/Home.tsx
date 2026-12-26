@@ -11,7 +11,7 @@ const slides: Slide[] = [
   {
     tone: 'green',
     title: 'Helping Other People Excel (HOPE)',
-    text: 'Food, support, and advocacy for our neighbors in West Oak Cliff, Dallas.',
+    text: 'Food, education, support, and advocacy for our Oak Cliff neighbors.',
     button: {label: 'Become a client', href: '/feeding-hope-signup'},
     image: {src: hope, width: 492, height: 500, position: '50% 30%', alt: 'Neighbors of several generations smiling together outdoors'},
   },
