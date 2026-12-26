@@ -124,7 +124,7 @@ a:focus-visible, .banner button:focus-visible { outline: 3px solid var(--color-g
 .site-footer .wrap { padding-block: clamp(3rem, 6vw, 5rem) 0; }
 .site-footer .site-footer-row { padding-block: var(--space-xl); font-size: 1rem; }
 .contact { display: grid; gap: var(--space-lg); font-size: 1.25rem; }
-.contact dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: var(--space-lg); margin: 0; }
+.contact dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-lg); margin: 0; }
 .contact dt { font-weight: 700; }
 .contact dd { margin: 0; overflow-wrap: anywhere; white-space: pre-line; }
 .contact a { text-decoration: underline; }
@@ -215,7 +215,7 @@ dialog h2 { font-size: 1.5rem; }
   .slide { grid-template-columns: minmax(0, 1fr); grid-template-rows: 17rem 1fr; min-height: 0; }
   .slide-picture { order: -1; }
   .slide-text { justify-content: flex-start; padding: 2rem var(--gutter) 2.5rem; }
-  .mission-row, .program-row, .events, .two, .three, .staff-add { grid-template-columns: minmax(0, 1fr); }
+  .contact dl, .mission-row, .program-row, .events, .two, .three, .staff-add { grid-template-columns: minmax(0, 1fr); }
   .mission-row { gap: var(--space-xl); }
   .events { gap: var(--space-md); }
   .site-header nav { gap: 0 var(--space-md); }

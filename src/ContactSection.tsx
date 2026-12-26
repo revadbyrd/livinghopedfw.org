@@ -7,7 +7,7 @@ export function ContactSection() {
     ['Office phone', phone && <a href={`tel:+1${phone.replace(/\D/g, '')}`}>{phone}</a>],
     ['Email', email && <a href={`mailto:${email}`}>{email}</a>],
     ['Visit', address],
-    ['Hours', hours],
+    ['Office hours', hours],
   ];
 
   return (
