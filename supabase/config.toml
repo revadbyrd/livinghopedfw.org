@@ -1,0 +1,3 @@
+# The database job that calls this function sends a key of its own, which the function checks.
+[functions.feeding-hope-alert]
+verify_jwt = false
