@@ -4,6 +4,7 @@ import hope from '../assets/hope.webp';
 import logoFull from '../assets/logo-full.webp';
 import pathways from '../assets/pathways-2-promise.webp';
 import {ButtonLink} from '../ButtonLink';
+import {EventList} from '../EventList';
 import {GROCERY_DONATION_URL} from '../links';
 import {RollingBanner, type Slide} from '../RollingBanner';
 
@@ -93,7 +94,7 @@ export function Home() {
 
       <section className="events on-gold wrap">
         <h2>Events</h2>
-        <p>No events are posted right now.</p>
+        <EventList heading="h3" />
       </section>
     </>
   );

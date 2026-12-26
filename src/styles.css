@@ -177,7 +177,9 @@ a:focus-visible, .banner button:focus-visible { outline: 3px solid var(--color-g
 
 /* Events */
 .events { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; gap: clamp(2rem, 6vw, 5.5rem); padding-block: clamp(3rem, 6vw, 5rem); }
-.events p { font: 400 1.875rem/1.2 var(--font-display); }
+.event-list { display: grid; gap: var(--space-xl); margin: 0; padding: 0; list-style: none; }
+.event-list :is(h2, h3) { margin-bottom: var(--space-xs); font-size: 2.25rem; line-height: 1.15; }
+.event-list address { margin-top: var(--space-xs); font-style: normal; white-space: pre-line; }
 
 /* Inner pages */
 .page-head { display: grid; gap: var(--space-lg); padding-block: clamp(3rem, 6vw, 5rem); }

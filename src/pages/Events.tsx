@@ -1,4 +1,5 @@
 import {ButtonLink} from '../ButtonLink';
+import {EventList} from '../EventList';
 import {PageHead} from '../PageHead';
 
 export function Events() {
@@ -7,7 +8,7 @@ export function Events() {
       <title>Events | Living HOPE Services</title>
       <PageHead title="Events" tone="gold" />
       <div className="page wrap">
-        <p>No events are posted right now.</p>
+        <EventList heading="h2" />
         <ButtonLink label="See our programs" href="/#programs" variant="primary" />
       </div>
     </>
