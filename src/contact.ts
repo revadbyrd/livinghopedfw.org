@@ -1,10 +1,7 @@
-/**
- * The public contact details shown at the bottom of every page. Leave one empty
- * until it is known: the site shows only what is filled in.
- */
+/** The public contact details shown at the bottom of every page. An empty one is not shown. */
 export const contact = {
-  phone: '',
-  email: '',
-  address: '',
+  phone: '214-945-1404',
+  email: 'moreinfo@livinghopedfw.org',
+  address: '3403 Shelley Blvd, Suite B-101\nDallas, TX 75211',
   hours: '',
 };
