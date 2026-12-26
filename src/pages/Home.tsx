@@ -1,52 +1,34 @@
-import education from '../assets/education.webp';
-import feedingHope from '../assets/feeding-hope.webp';
-import hope from '../assets/hope.webp';
+import advocacy from '../assets/banner-advocacy.webp';
+import dignity from '../assets/banner-dignity.webp';
+import education from '../assets/banner-education.webp';
+import hope from '../assets/banner-hope.webp';
 import logoFull from '../assets/logo-full.webp';
-import pathways from '../assets/pathways-2-promise.webp';
 import {ButtonLink} from '../ButtonLink';
 import {EventList} from '../EventList';
 import {GROCERY_DONATION_URL} from '../links';
 import {RollingBanner, type Slide} from '../RollingBanner';
 
+// The words build from one graphic to the next, so the order matters.
 const slides: Slide[] = [
-  {
-    tone: 'green',
-    title: 'Helping Other People Excel (HOPE)',
-    text: 'Food, education, support, and advocacy for our Oak Cliff neighbors.',
-    button: {label: 'Become a client', href: '/feeding-hope-signup'},
-    image: {src: hope, width: 492, height: 500, position: '50% 30%', alt: 'Neighbors of several generations smiling together outdoors'},
-  },
-  {
-    tone: 'gold',
-    title: 'Nourishing Communities, Fueling Tomorrow',
-    text: 'Feeding Hope shares nutritious food and prepared meals with individuals and families.',
-    button: {label: 'Donate groceries', href: GROCERY_DONATION_URL},
-    image: {src: feedingHope, width: 915, height: 752, isLogo: true, alt: 'Feeding Hope Program logo: an open hand and a dove'},
-  },
-  {
-    tone: 'blue',
-    title: 'Because No One Should Walk Alone',
-    text: 'Community Front Door walks side by side with you through your wholeness journey.',
-    button: {label: 'Talk with us', href: '/#contact'},
-    image: {src: pathways, width: 784, height: 992, isLogo: true, alt: 'Pathways 2 Promise logo: a figure at an open door with a path leading in'},
-  },
-  {
-    tone: 'red',
-    title: 'Promoting dignity, education, and advocacy',
-    text: 'Access to social services, life-long learning, and a voice for all.',
-    button: {label: 'See our programs', href: '/#programs'},
-    image: {src: education, width: 4, height: 3, position: '60% 40%', alt: 'A woman speaking into a microphone in a seated audience'},
-  },
+  {src: dignity, alt: 'Promoting Dignity. A woman rests her chin on her hand and looks ahead.'},
+  {src: education, alt: 'Promoting Education and Dignity. A woman speaks into a microphone in a seated audience.'},
+  {src: advocacy, alt: 'Promoting Advocacy, Education and Dignity. A man speaks through a megaphone among people holding signs.'},
+  {src: hope, alt: 'Promoting Hope, Advocacy, Education and Dignity. Neighbors of several generations smile together outdoors.'},
 ];
 
 export function Home() {
   return (
     <>
       <title>Living HOPE Services (DFW)</title>
-      {/* The banner's headlines come and go, so the page keeps one that stays for screen readers. */}
-      <h1 className="visually-hidden">Living HOPE Services</h1>
+      <RollingBanner label="What Living HOPE Services promotes" slides={slides} />
 
-      <RollingBanner label="Living HOPE Services highlights" slides={slides} />
+      <section className="welcome on-green wrap">
+        <div>
+          <h1>Helping Other People Excel (HOPE)</h1>
+          <p>Food, education, support, and advocacy for our Oak Cliff neighbors.</p>
+        </div>
+        <ButtonLink label="Become a client" href="/feeding-hope-signup" className="button-yellow" />
+      </section>
 
       <section className="mission">
         <div className="wrap mission-row">

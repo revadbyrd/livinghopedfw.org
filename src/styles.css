@@ -38,7 +38,6 @@
   --color-green-deep: #06452a;
   --color-green-pale: #e9f4ec;
   --color-blue: #1f3f8f;
-  --color-red: #b8141a;
   --color-gold: #d6b246;
   /* Gold for words. The brighter gold above is for shapes, buttons and backgrounds. */
   --color-gold-text: #a8862a;
@@ -98,20 +97,19 @@ img { display: block; max-width: 100%; height: auto; }
 p a { color: var(--color-green); text-underline-offset: 0.2em; }
 a:focus-visible, .banner button:focus-visible { outline: 3px solid var(--color-green); outline-offset: 3px; }
 .actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
-.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-/* The four colored bands. Text on each measures at least 4.5 to 1. */
+/* The colored bands. Text on each measures at least 4.5 to 1. */
 .on-green { background: var(--color-green-deep); color: #ffffff; }
 .on-gold { background: var(--color-gold); color: var(--color-ink); }
-.on-blue { background: var(--color-blue); color: #ffffff; }
-.on-red { background: var(--color-red); color: #ffffff; }
-:is(.on-green, .on-gold, .on-blue, .on-red) a:focus-visible { outline-color: currentColor; }
+:is(.on-green, .on-gold) a:focus-visible { outline-color: currentColor; }
 
 .cta { min-height: 3.25rem; padding-inline: 1.625rem; border-radius: 0.5rem; font-size: 1.0625rem; font-weight: 700; }
 .button-pale { background: var(--color-green-pale); color: var(--color-ink); }
 .button-pale:hover { background: #d3e8d9; }
 .button-blue { background: var(--color-blue); color: #ffffff; }
 .button-blue:hover { background: #18326f; }
+.button-yellow { background: var(--color-yellow); color: var(--color-ink); }
+.button-yellow:hover { background: var(--color-yellow-hover); }
 
 .skip-link { position: absolute; left: var(--space-md); top: var(--space-md); padding: var(--space-xs) var(--space-md); background: var(--color-gold); color: var(--color-ink); transform: translateY(-300%); }
 .skip-link:focus { transform: none; z-index: 1; }
@@ -141,26 +139,22 @@ a:focus-visible, .banner button:focus-visible { outline: 3px solid var(--color-g
 .contact a { text-decoration: underline; }
 
 /* Rolling banner */
-.banner-stage { container-type: inline-size; display: grid; overflow: hidden; background: var(--color-green-deep); }
-.slide { grid-area: 1 / 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 44%); min-height: 35rem; visibility: hidden; }
+.banner { background: var(--color-green-deep); }
+/* The graphics are 1170 pixels wide, so they stop growing before they look soft. */
+.banner-stage { display: grid; max-width: 90rem; margin-inline: auto; overflow: hidden; }
+.slide { grid-area: 1 / 1; visibility: hidden; }
+.slide img { width: 100%; }
 .slide.is-current { visibility: visible; transition: transform 0.9s cubic-bezier(0.65, 0, 0.35, 1); }
 /* The slide going out stays in sight until it has left. */
 .slide.is-leaving { transition: transform 0.9s cubic-bezier(0.65, 0, 0.35, 1), visibility 0s 0.9s; }
-.slide-text { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: var(--space-2xl) clamp(2rem, 5vw, 5rem) var(--space-2xl) max(var(--gutter), (100cqw - var(--width)) / 2); }
-.slide h2 { font-size: clamp(2.875rem, 6vw, 5.25rem); line-height: 1.02; }
-.slide p { text-wrap: balance; max-width: 30rem; margin: 1.25rem 0 2rem; font-size: 1.25rem; line-height: 1.5; }
-.slide-button { background: var(--color-yellow); color: var(--color-ink); }
-.slide-button:hover { background: var(--color-yellow-hover); }
-.on-gold .slide-button { background: var(--color-green-deep); color: #ffffff; }
-.on-gold .slide-button:hover { background: #0a5c39; }
-.slide-picture { position: relative; min-height: 17rem; }
-.slide-picture img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.slide-picture.is-logo { background: #ffffff; }
-.slide-picture.is-logo img { inset: 12%; width: 76%; height: 76%; object-fit: contain; }
-.banner-controls { display: flex; align-items: center; gap: var(--space-sm); padding-block: var(--space-md); font-weight: 600; }
+.banner-controls { display: flex; align-items: center; gap: var(--space-sm); padding-block: var(--space-md); background: var(--color-paper); font-weight: 600; }
 .banner-controls button { display: grid; place-items: center; width: 3rem; height: 3rem; padding: 0; border: 2px solid var(--color-green-deep); border-radius: 50%; background: #ffffff; color: var(--color-green-deep); cursor: pointer; }
 .banner-controls button:hover { background: var(--color-green-deep); color: #ffffff; }
 .banner-controls span { margin-left: var(--space-xs); }
+
+/* Welcome */
+.welcome { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-xl); padding-block: clamp(2.5rem, 5vw, 4rem); }
+.welcome p { margin-top: var(--space-md); font-size: 1.25rem; line-height: 1.5; }
 
 /* Mission */
 .mission { background: var(--color-green-pale); }
@@ -226,9 +220,6 @@ dialog h2 { font-size: 1.5rem; }
 }
 
 @media (max-width: 52rem) {
-  .slide { grid-template-columns: minmax(0, 1fr); grid-template-rows: 17rem 1fr; min-height: 0; }
-  .slide-picture { order: -1; }
-  .slide-text { justify-content: flex-start; padding: 2rem var(--gutter) 2.5rem; }
   .contact dl, .mission-row, .program-row, .events, .two, .three, .staff-add { grid-template-columns: minmax(0, 1fr); }
   .mission-row { gap: var(--space-xl); }
   .events { gap: var(--space-md); }
