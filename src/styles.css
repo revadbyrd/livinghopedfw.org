@@ -38,7 +38,9 @@
   /* The logo's own green and red, for the name beside the tree. */
   --color-logo-green: #00a758;
   --color-logo-red: #ee3239;
-  --color-gold-hover: #e2c56a;
+  /* Buttons on dark backgrounds, with ink lettering. */
+  --color-yellow: #fcd80c;
+  --color-yellow-hover: #fde76a;
   --color-rule: oklch(86% 0.02 150);
   --font-display: 'Faustina Variable', Georgia, serif;
   /* Only for the name set beside the tree. */
@@ -138,12 +140,10 @@ a:focus-visible, .banner button:focus-visible { outline: 3px solid var(--color-g
 .slide-text { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: var(--space-2xl) clamp(2rem, 5vw, 5rem) var(--space-2xl) max(var(--gutter), (100cqw - var(--width)) / 2); }
 .slide h2 { font-size: clamp(2.5rem, 5.2vw, 4.5rem); line-height: 1.02; }
 .slide p { max-width: 30rem; margin: 1.25rem 0 2rem; font-size: 1.25rem; line-height: 1.5; }
-.slide-button { background: var(--color-gold); color: var(--color-ink); }
-.slide-button:hover { background: var(--color-gold-hover); }
+.slide-button { background: var(--color-yellow); color: var(--color-ink); }
+.slide-button:hover { background: var(--color-yellow-hover); }
 .on-gold .slide-button { background: var(--color-green-deep); color: #ffffff; }
 .on-gold .slide-button:hover { background: #0a5c39; }
-.on-red .slide-button { background: #ffffff; }
-.on-red .slide-button:hover { background: #fbe6e6; }
 .slide-picture { position: relative; min-height: 17rem; }
 .slide-picture img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .slide-picture.is-logo { background: #ffffff; }
