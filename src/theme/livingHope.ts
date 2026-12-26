@@ -13,6 +13,8 @@ export const livingHopeTheme = defineTheme({
   tokens: {
     '--color-accent': ['#00713f', '#00713f'],
     '--color-on-accent': ['#ffffff', '#ffffff'],
+    '--color-warning': ['#d6b246', '#d6b246'],
+    '--color-warning-muted': ['#f3e8c8', '#f3e8c8'],
   },
 });
 
