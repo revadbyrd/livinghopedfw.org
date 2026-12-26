@@ -38,3 +38,15 @@ To turn it on, in the Supabase project:
    ```
 
 To turn it off, run `select cron.unschedule('feeding-hope-alert');`. To change who gets the email, change `ALERT_TO`.
+
+## Deleting old Feeding Hope forms
+
+Forms are kept for 30 days from the day they are sent. `private.delete_old_feeding_hope_forms()` deletes older ones for good, dietary notes included. The person's address book entry stays.
+
+The rule is off until someone schedules it. This runs it once a day, at 09:00 UTC (3 or 4 AM in Dallas):
+
+```sql
+select cron.schedule('feeding-hope-retention', '0 9 * * *', 'select private.delete_old_feeding_hope_forms()');
+```
+
+To turn it off, run `select cron.unschedule('feeding-hope-retention');`.
