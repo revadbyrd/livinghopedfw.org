@@ -7,11 +7,11 @@ function RouterLink({href = '', ...rest}: ComponentProps<'a'>) {
 }
 
 /** An Astryx button that goes to a page of this site or to another site. */
-export function ButtonLink(props: {
+export function ButtonLink({className = '', ...props}: {
   label: string;
   href: string;
   variant?: 'primary' | 'secondary';
   className?: string;
 }) {
-  return <Button as={RouterLink} size="lg" {...props} />;
+  return <Button as={RouterLink} size="lg" className={`cta ${className}`} {...props} />;
 }

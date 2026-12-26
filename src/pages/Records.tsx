@@ -8,6 +8,7 @@ import {EmptyState} from '@astryxdesign/core/EmptyState';
 import {proportional, Table} from '@astryxdesign/core/Table';
 import {TextInput} from '@astryxdesign/core/TextInput';
 import {FeedingHopeForm} from '../FeedingHopeForm';
+import {PageHead} from '../PageHead';
 import {can, mustReachOne, supabase, type Role, type SavedRecord} from '../records';
 import {isPreview, type Submission} from '../submissions';
 import {StaffList} from './StaffList';
@@ -23,11 +24,11 @@ export default function Records() {
   }, []);
 
   return (
-    <div className="page records wrap">
-      <title>Records | Living Hope Services</title>
+    <>
+      <title>Records | Living HOPE Services</title>
       {session === null && <SignIn />}
       {session && <SignedIn key={session.user.id} email={session.user.email ?? ''} />}
-    </div>
+    </>
   );
 }
 
@@ -59,49 +60,52 @@ function SignIn() {
 
   return (
     <>
-      <h1>Sign in</h1>
-      <p>For staff, and for Feeding Hope clients who want to see or update their own forms.</p>
-      {isPreview && <Banner status="warning" title="Sign-in does not work in this preview" />}
-      <form className="sign-in" onSubmit={submit}>
-        <TextInput
-          label="Email address"
-          type="email"
-          autoComplete="email"
-          isRequired
-          size="lg"
-          width="100%"
-          value={email}
-          onChange={setEmail}
-          isDisabled={codeSent}
-        />
-        {codeSent && (
+      <PageHead title="Sign in">
+        <p>For staff, and for Feeding Hope clients who want to see or update their own forms.</p>
+      </PageHead>
+      <div className="page records wrap">
+        {isPreview && <Banner status="warning" title="Sign-in does not work in this preview" />}
+        <form className="sign-in" onSubmit={submit}>
           <TextInput
-            label="Code from your email"
-            inputMode="numeric"
-            autoComplete="one-time-code"
+            label="Email address"
+            type="email"
+            autoComplete="email"
             isRequired
-            hasAutoFocus
             size="lg"
             width="100%"
-            value={code}
-            onChange={setCode}
-          />
-        )}
-        <div className="actions">
-          <Button
-            label={codeSent ? 'Sign in' : 'Email me a code'}
-            type="submit"
-            variant="primary"
-            size="lg"
-            isLoading={busy}
-            isDisabled={isPreview || !(codeSent ? code : email).trim()}
+            value={email}
+            onChange={setEmail}
+            isDisabled={codeSent}
           />
           {codeSent && (
-            <Button label="Start again" size="lg" onClick={() => { setCodeSent(false); setCode(''); setError(''); }} />
+            <TextInput
+              label="Code from your email"
+              inputMode="numeric"
+              autoComplete="one-time-code"
+              isRequired
+              hasAutoFocus
+              size="lg"
+              width="100%"
+              value={code}
+              onChange={setCode}
+            />
           )}
-        </div>
-        <div role="alert">{error && <Banner status="error" title={error} />}</div>
-      </form>
+          <div className="actions">
+            <Button
+              label={codeSent ? 'Sign in' : 'Email me a code'}
+              type="submit"
+              variant="primary"
+              size="lg"
+              isLoading={busy}
+              isDisabled={isPreview || !(codeSent ? code : email).trim()}
+            />
+            {codeSent && (
+              <Button label="Start again" size="lg" onClick={() => { setCodeSent(false); setCode(''); setError(''); }} />
+            )}
+          </div>
+          <div role="alert">{error && <Banner status="error" title={error} />}</div>
+        </form>
+      </div>
     </>
   );
 }
@@ -174,25 +178,28 @@ function SignedIn({email}: {email: string}) {
   if (!role) {
     return failed ? (
       <>
-        <h1>Records</h1>
-        <Banner status="error" title="The records could not be loaded" description="Check your internet connection." />
-        <div className="actions"><Button label="Try again" variant="primary" onClick={() => void load()} />{signOut}</div>
+        <PageHead title="Records" />
+        <div className="page records wrap">
+          <Banner status="error" title="The records could not be loaded" description="Check your internet connection." />
+          <div className="actions"><Button label="Try again" variant="primary" onClick={() => void load()} />{signOut}</div>
+        </div>
       </>
     ) : (
-      <p role="status">Loading records…</p>
+      <div className="page records wrap"><p role="status">Loading records…</p></div>
     );
   }
 
   const first = page * PAGE_SIZE + 1;
   return (
     <>
-      <h1>{role === 'client' ? 'Your Feeding Hope forms' : 'Feeding Hope records'}</h1>
-      <div className="records-bar">
-        <p>{email}, {roleNames[role]}</p>
-        <div className="actions">
-          {can.add(role) && <Button label="Add a record" variant="primary" onClick={() => setOpen('new')} />}
-          {signOut}
-        </div>
+      <PageHead title={role === 'client' ? 'Your Feeding Hope forms' : 'Feeding Hope records'} />
+      <div className="page records wrap">
+        <div className="records-bar">
+          <p>{email}, {roleNames[role]}</p>
+          <div className="actions">
+            {can.add(role) && <Button label="Add a record" variant="primary" onClick={() => setOpen('new')} />}
+            {signOut}
+          </div>
       </div>
       {failed && <Banner status="error" title="The newest records could not be loaded" />}
       {deleteFailed && <Banner status="error" title="That record was not deleted" />}
@@ -264,6 +271,7 @@ function SignedIn({email}: {email: string}) {
         actionLabel="Delete"
         onAction={remove}
       />
+      </div>
     </>
   );
 }
