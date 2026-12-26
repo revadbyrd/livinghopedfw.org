@@ -140,7 +140,7 @@ a:focus-visible, .banner button:focus-visible { outline: 3px solid var(--color-g
 
 /* Rolling banner */
 .banner { background: var(--color-green-deep); }
-/* The graphics are 1170 pixels wide, so they stop growing before they look soft. */
+/* The graphics stop growing here so the headline below stays near the top of large screens. */
 .banner-stage { display: grid; max-width: 90rem; margin-inline: auto; overflow: hidden; }
 .slide { grid-area: 1 / 1; visibility: hidden; }
 .slide img { width: 100%; }

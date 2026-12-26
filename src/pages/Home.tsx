@@ -1,7 +1,15 @@
-import advocacy from '../assets/banner-advocacy.webp';
-import dignity from '../assets/banner-dignity.webp';
-import education from '../assets/banner-education.webp';
-import hope from '../assets/banner-hope.webp';
+import advocacySquare from '../assets/banner-advocacy-square.webp';
+import advocacyWideSmall from '../assets/banner-advocacy-wide-small.webp';
+import advocacyWide from '../assets/banner-advocacy-wide.webp';
+import dignitySquare from '../assets/banner-dignity-square.webp';
+import dignityWideSmall from '../assets/banner-dignity-wide-small.webp';
+import dignityWide from '../assets/banner-dignity-wide.webp';
+import educationSquare from '../assets/banner-education-square.webp';
+import educationWideSmall from '../assets/banner-education-wide-small.webp';
+import educationWide from '../assets/banner-education-wide.webp';
+import hopeSquare from '../assets/banner-hope-square.webp';
+import hopeWideSmall from '../assets/banner-hope-wide-small.webp';
+import hopeWide from '../assets/banner-hope-wide.webp';
 import logoFull from '../assets/logo-full.webp';
 import {ButtonLink} from '../ButtonLink';
 import {EventList} from '../EventList';
@@ -10,10 +18,10 @@ import {RollingBanner, type Slide} from '../RollingBanner';
 
 // The words build from one graphic to the next, so the order matters.
 const slides: Slide[] = [
-  {src: dignity, alt: 'Promoting Dignity. A woman rests her chin on her hand and looks ahead.'},
-  {src: education, alt: 'Promoting Education and Dignity. A woman speaks into a microphone in a seated audience.'},
-  {src: advocacy, alt: 'Promoting Advocacy, Education and Dignity. A man speaks through a megaphone among people holding signs.'},
-  {src: hope, alt: 'Promoting Hope, Advocacy, Education and Dignity. Neighbors of several generations smile together outdoors.'},
+  {wide: dignityWide, wideSmall: dignityWideSmall, square: dignitySquare, alt: 'Promoting Dignity. A woman rests her chin on her hand and looks ahead.'},
+  {wide: educationWide, wideSmall: educationWideSmall, square: educationSquare, alt: 'Promoting Education and Dignity. A woman speaks into a microphone in a seated audience.'},
+  {wide: advocacyWide, wideSmall: advocacyWideSmall, square: advocacySquare, alt: 'Promoting Advocacy, Education and Dignity. A man speaks through a megaphone among people holding signs.'},
+  {wide: hopeWide, wideSmall: hopeWideSmall, square: hopeSquare, alt: 'Promoting Hope, Advocacy, Education and Dignity. Neighbors of several generations smile together outdoors.'},
 ];
 
 export function Home() {

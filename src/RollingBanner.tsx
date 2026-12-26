@@ -1,7 +1,10 @@
 import {useEffect, useState} from 'react';
 
-/** A finished graphic, 1170 by 500, with its logo and words in the picture. The alt text repeats those words. */
-export type Slide = {src: string; alt: string};
+/**
+ * One finished graphic, with its logo and words in the picture, in two shapes: wide (2340 by 1000,
+ * and a half-size copy) and square (1080 by 1080) for phones. The alt text repeats the words.
+ */
+export type Slide = {wide: string; wideSmall: string; square: string; alt: string};
 
 const SECONDS_PER_SLIDE = 6;
 
@@ -45,12 +48,12 @@ export function RollingBanner({label, slides}: {label: string; slides: Slide[]})
       onBlur={() => setFocused(false)}
     >
       <div className="banner-stage" aria-live={playing ? 'off' : 'polite'}>
-        {slides.map(({src, alt}, i) => {
+        {slides.map(({wide, wideSmall, square, alt}, i) => {
           const ahead = (i - at + count) % count;
           const state = i === at ? 'is-current' : i === last ? 'is-leaving' : '';
           return (
             <div
-              key={src}
+              key={wide}
               className={`slide ${state}`}
               role="group"
               aria-roledescription="slide"
@@ -58,7 +61,10 @@ export function RollingBanner({label, slides}: {label: string; slides: Slide[]})
               aria-hidden={i !== at}
               style={{transform: `translateX(${ahead === count - 1 ? -100 : ahead * 100}%)`}}
             >
-              <img src={src} alt={alt} width="1170" height="500" />
+              <picture>
+                <source media="(max-width: 40rem)" srcSet={square} width="1080" height="1080" />
+                <img src={wide} srcSet={`${wideSmall} 1170w, ${wide} 2340w`} sizes="min(100vw, 90rem)" alt={alt} width="2340" height="1000" />
+              </picture>
             </div>
           );
         })}
