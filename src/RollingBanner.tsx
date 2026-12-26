@@ -1,7 +1,11 @@
 import {useEffect, useState} from 'react';
+import logoFull from './assets/logo-full.webp';
 
-/** A finished graphic, 1170 by 500, with its logo and words in the picture. The alt text repeats those words. */
-export type Slide = {src: string; alt: string};
+export type Slide = {
+  words: string[];
+  /** 1824 pixels wide, and 912 for small screens. Both are 3 by 2, the shape they are shown in, so nobody is cropped. */
+  photo: {src: string; small: string; alt: string};
+};
 
 const SECONDS_PER_SLIDE = 6;
 
@@ -45,12 +49,12 @@ export function RollingBanner({label, slides}: {label: string; slides: Slide[]})
       onBlur={() => setFocused(false)}
     >
       <div className="banner-stage" aria-live={playing ? 'off' : 'polite'}>
-        {slides.map(({src, alt}, i) => {
+        {slides.map(({words, photo}, i) => {
           const ahead = (i - at + count) % count;
           const state = i === at ? 'is-current' : i === last ? 'is-leaving' : '';
           return (
             <div
-              key={src}
+              key={photo.src}
               className={`slide ${state}`}
               role="group"
               aria-roledescription="slide"
@@ -58,7 +62,20 @@ export function RollingBanner({label, slides}: {label: string; slides: Slide[]})
               aria-hidden={i !== at}
               style={{transform: `translateX(${ahead === count - 1 ? -100 : ahead * 100}%)`}}
             >
-              <img src={src} alt={alt} width="1170" height="500" />
+              <img
+                className="slide-photo"
+                src={photo.src}
+                srcSet={`${photo.small} 912w, ${photo.src} 1824w`}
+                sizes="(max-width: 52rem) 100vw, min(62vw, 57rem)"
+                alt={photo.alt}
+                width="1824"
+                height="1216"
+              />
+              <img className="slide-logo" src={logoFull} alt="" width="1188" height="1219" />
+              <div className="slide-words">
+                <p>Promoting...</p>
+                <ul>{words.map(word => <li key={word}>{word}</li>)}</ul>
+              </div>
             </div>
           );
         })}

@@ -5,6 +5,7 @@
   "dependencies": {
     "@astryxdesign/core": "^0.7.35",
     "@astryxdesign/theme-neutral": "^0.7.35",
+    "@fontsource/cookie": "^6.0.0",
     "@fontsource/londrina-solid": "^6.0.0",
     "@fontsource/selawik": "^6.0.0",
     "@lucasmarkes/hairline": "0.5.1",
