@@ -6,7 +6,7 @@ export function ContactSection() {
   const details: [string, ReactNode][] = [
     ['Office phone', phone && <a href={`tel:+1${phone.replace(/\D/g, '')}`}>{phone}</a>],
     ['Email', email && <a href={`mailto:${email}`}>{email}</a>],
-    ['Visit', address],
+    ['Address', address],
     ['Office hours', hours],
   ];
 
