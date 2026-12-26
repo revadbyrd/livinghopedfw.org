@@ -1,6 +1,6 @@
 # livinghopedfw.org
 
-The Living Hope Services website, built with React, Vite, and the Astryx design system. The live site still runs on DNN; this is its replacement in progress.
+The Living HOPE Services website, built with React, Vite, and the Astryx design system. The live site still runs on DNN; this is its replacement in progress.
 
 ```bash
 npm install

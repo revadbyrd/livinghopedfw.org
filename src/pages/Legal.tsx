@@ -14,7 +14,7 @@ function withEmailLinks(text: string): ReactNode[] {
 export function Legal({title, blocks}: {title: string; blocks: Block[]}) {
   return (
     <article className="page legal wrap">
-      <title>{`${title} | Living Hope Services`}</title>
+      <title>{`${title} | Living HOPE Services`}</title>
       <h1>{title}</h1>
       {blocks.map((block, i) => {
         if (block.type === 'list') return <ul key={i}>{block.items.map(item => <li key={item}>{item}</li>)}</ul>;

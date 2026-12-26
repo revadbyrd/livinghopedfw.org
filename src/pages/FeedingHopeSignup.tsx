@@ -18,7 +18,7 @@ export default function FeedingHopeSignup() {
   if (sent) {
     return (
       <div className="page wrap" role="status">
-        <title>Form received | Living Hope Services</title>
+        <title>Form received | Living HOPE Services</title>
         <h1>We have your form</h1>
         <p>
           We will contact you to schedule a qualifying interview. Completing this form does not automatically make
@@ -30,7 +30,7 @@ export default function FeedingHopeSignup() {
 
   return (
     <div className="page wrap">
-      <title>Feeding Hope client prospect form | Living Hope Services</title>
+      <title>Feeding Hope client prospect form | Living HOPE Services</title>
       <h1>Feeding Hope client prospect form</h1>
       <p className="lead">
         Feeding Hope is a client-based program. Completing this form does not automatically make you a client. It

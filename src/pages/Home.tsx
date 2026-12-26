@@ -17,7 +17,7 @@ const promoting = [
 export function Home() {
   return (
     <>
-      <title>Living Hope Services (DFW)</title>
+      <title>Living HOPE Services (DFW)</title>
 
       <section className="hero">
         <div className="hero-text">
@@ -70,7 +70,7 @@ export function Home() {
             <p className="tagline">Because No One Should Walk Alone</p>
             <p>
               Addressing the mental and social well-being of our community by walking side-by-side with individuals
-              through their wholeness journey. A Pathways 2 Promise program, Living Hope Services has been chosen to
+              through their wholeness journey. A Pathways 2 Promise program, Living HOPE Services has been chosen to
               provide this service in the West Oak Cliff area of Dallas, TX.
             </p>
           </div>

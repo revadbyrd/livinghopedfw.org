@@ -24,7 +24,7 @@ export default function Records() {
 
   return (
     <div className="page records wrap">
-      <title>Records | Living Hope Services</title>
+      <title>Records | Living HOPE Services</title>
       {session === null && <SignIn />}
       {session && <SignedIn key={session.user.id} email={session.user.email ?? ''} />}
     </div>
