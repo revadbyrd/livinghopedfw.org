@@ -1,4 +1,4 @@
-export type Event = {title: string; start: string; end: string; place: string};
+export type Event = {title: string; start: string; end: string; place: string; rsvpEmail?: string};
 
 /**
  * Public events. Times carry the Dallas offset: -06:00 in winter, -05:00 during
@@ -10,6 +10,7 @@ export const events: Event[] = [
     start: '2027-01-23T10:30:00-06:00',
     end: '2027-01-23T13:30:00-06:00',
     place: '3403 Shelley Blvd\nDallas, TX 75211',
+    rsvpEmail: 'moreinfo@livinghopedfw.org',
   },
 ];
 
