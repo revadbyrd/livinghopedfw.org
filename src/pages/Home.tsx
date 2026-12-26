@@ -70,7 +70,7 @@ export function Home() {
             <p className="tagline">Nourishing Communities, Fueling Tomorrow</p>
             <p>
               The Feeding Hope Program exists to reduce food insufficiency by providing nutritious food, prepared
-              meals, and compassionate support to individuals and families throughout West Oak Cliff (Dallas, TX).
+              meals, and compassionate support to individuals and families throughout the Oak Cliff Community (Dallas, TX).
             </p>
             <div className="actions">
               <ButtonLink label="Become a client" href="/feeding-hope-signup" variant="primary" />
@@ -83,7 +83,7 @@ export function Home() {
             <p>
               Addressing the mental and social well-being of our community by walking side-by-side with individuals
               through their wholeness journey. A Pathways 2 Promise program, Living HOPE Services has been chosen to
-              provide this service in the West Oak Cliff area of Dallas, TX.
+              provide this service in the Oak Cliff Community of Dallas, TX.
             </p>
             <div className="actions">
               <ButtonLink label="Talk with us" href="/#contact" className="button-blue" />
