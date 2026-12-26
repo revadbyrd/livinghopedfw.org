@@ -1,4 +1,5 @@
 import type {ReactNode} from 'react';
+import {PageHead} from '../PageHead';
 
 export type Block =
   | {type: 'heading' | 'p'; text: string}
@@ -13,14 +14,16 @@ function withEmailLinks(text: string): ReactNode[] {
 
 export function Legal({title, blocks}: {title: string; blocks: Block[]}) {
   return (
-    <article className="page legal wrap">
+    <article>
       <title>{`${title} | Living HOPE Services`}</title>
-      <h1>{title}</h1>
-      {blocks.map((block, i) => {
-        if (block.type === 'list') return <ul key={i}>{block.items.map(item => <li key={item}>{item}</li>)}</ul>;
-        if (block.type === 'heading') return <h2 key={i}>{block.text}</h2>;
-        return <p key={i}>{withEmailLinks(block.text)}</p>;
-      })}
+      <PageHead title={title} />
+      <div className="page legal wrap">
+        {blocks.map((block, i) => {
+          if (block.type === 'list') return <ul key={i}>{block.items.map(item => <li key={item}>{item}</li>)}</ul>;
+          if (block.type === 'heading') return <h2 key={i}>{block.text}</h2>;
+          return <p key={i}>{withEmailLinks(block.text)}</p>;
+        })}
+      </div>
     </article>
   );
 }

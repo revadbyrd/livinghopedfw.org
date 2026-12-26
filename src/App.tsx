@@ -3,6 +3,7 @@ import {Link, Route, Routes, useLocation} from 'react-router';
 import logoMark from './assets/logo-mark.webp';
 import privacy from './content/privacy.json';
 import terms from './content/terms.json';
+import {ContactSection} from './ContactSection';
 import {GROCERY_DONATION_URL} from './links';
 import {Events} from './pages/Events';
 import {Home} from './pages/Home';
@@ -39,8 +40,9 @@ export function App() {
           <nav aria-label="Main">
             <Link to="/#programs">Programs</Link>
             <Link to="/events">Events</Link>
-            <Link to="/feeding-hope-signup">Become a client</Link>
+            <Link to="#contact">Contact</Link>
             <a href={GROCERY_DONATION_URL}>Donate</a>
+            <Link className="staff-portal" to="/records">Staff Portal</Link>
           </nav>
         </div>
       </header>
@@ -57,7 +59,8 @@ export function App() {
           </Routes>
         </Suspense>
       </main>
-      <footer className="site-footer">
+      <footer className="site-footer on-green">
+        <div className="wrap"><ContactSection /></div>
         <div className="wrap site-footer-row">
           <p>Copyright {new Date().getFullYear()} by Living Hope Services, Inc.</p>
           <nav aria-label="More">
