@@ -32,7 +32,9 @@ export function App() {
         <div className="wrap site-header-row">
           <Link className="brand" to="/">
             <img src={logoMark} alt="" width="372" height="400" />
-            <span>Living HOPE Services</span>
+            <span className="brand-name">
+              <span>Living</span> <span>HOPE</span> <span>Services</span>
+            </span>
           </Link>
           <nav aria-label="Main">
             <Link to="/#programs">Programs</Link>

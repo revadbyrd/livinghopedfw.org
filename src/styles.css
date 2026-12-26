@@ -32,6 +32,9 @@
   --color-green-pale: #e9f4ec;
   --color-on-green: #f4fbf5;
   --color-gold: #d6b246;
+  /* The logo's own green and red, for the name beside the tree. */
+  --color-logo-green: #00a758;
+  --color-logo-red: #ee3239;
   --color-gold-hover: #e2c56a;
   --color-rule: oklch(86% 0.02 150);
   --font-display: 'Faustina Variable', Georgia, serif;
@@ -88,8 +91,12 @@ a:focus-visible { outline: 3px solid var(--color-green); outline-offset: 3px; }
 /* Header and footer */
 .site-header { border-bottom: 1px solid var(--color-rule); }
 .site-header-row, .site-footer-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-xs) var(--space-xl); padding-block: var(--space-sm); }
-.brand { display: flex; align-items: center; gap: var(--space-sm); color: var(--color-ink); font: 400 1.75rem/1 var(--font-brand); text-decoration: none; }
+.brand { display: flex; align-items: center; gap: var(--space-xs); color: var(--color-ink); font: 400 1.75rem/1 var(--font-brand); text-decoration: none; }
 .brand img { width: 3.25rem; }
+.brand-name { white-space: nowrap; }
+.brand-name :nth-child(1) { color: var(--color-logo-green); }
+.brand-name :nth-child(2) { color: var(--color-logo-red); }
+.brand-name :nth-child(3) { display: block; color: var(--color-gold); }
 .site-header nav, .site-footer nav { display: flex; flex-wrap: wrap; gap: 0 var(--space-lg); }
 .site-header nav a, .site-footer nav a { padding-block: var(--space-sm); color: inherit; text-decoration: none; }
 .site-header nav a { font-weight: 600; }
