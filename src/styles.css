@@ -32,6 +32,8 @@
   --color-green-pale: #e9f4ec;
   --color-on-green: #f4fbf5;
   --color-gold: #d6b246;
+  /* Gold for words. The brighter gold above is for shapes, buttons and backgrounds. */
+  --color-gold-text: #a8862a;
   /* The logo's own green and red, for the name beside the tree. */
   --color-logo-green: #00a758;
   --color-logo-red: #ee3239;
@@ -96,7 +98,7 @@ a:focus-visible { outline: 3px solid var(--color-green); outline-offset: 3px; }
 .brand-name { white-space: nowrap; }
 .brand-name :nth-child(1) { color: var(--color-logo-green); }
 .brand-name :nth-child(2) { color: var(--color-logo-red); }
-.brand-name :nth-child(3) { display: block; color: var(--color-gold); }
+.brand-name :nth-child(3) { display: block; color: var(--color-gold-text); }
 .site-header nav, .site-footer nav { display: flex; flex-wrap: wrap; gap: 0 var(--space-lg); }
 .site-header nav a, .site-footer nav a { padding-block: var(--space-sm); color: inherit; text-decoration: none; }
 .site-header nav a { font-weight: 600; }
