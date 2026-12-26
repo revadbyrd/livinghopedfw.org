@@ -1,13 +1,7 @@
 import {useEffect, useState} from 'react';
-import {ButtonLink} from './ButtonLink';
 
-export type Slide = {
-  tone: 'green' | 'gold' | 'blue' | 'red';
-  title: string;
-  text: string;
-  button: {label: string; href: string};
-  image: {src: string; alt: string; width: number; height: number; isLogo?: boolean; position?: string};
-};
+/** A finished graphic, 1170 by 500, with its logo and words in the picture. The alt text repeats those words. */
+export type Slide = {src: string; alt: string};
 
 const SECONDS_PER_SLIDE = 6;
 
@@ -51,27 +45,20 @@ export function RollingBanner({label, slides}: {label: string; slides: Slide[]})
       onBlur={() => setFocused(false)}
     >
       <div className="banner-stage" aria-live={playing ? 'off' : 'polite'}>
-        {slides.map(({tone, title, text, button, image}, i) => {
+        {slides.map(({src, alt}, i) => {
           const ahead = (i - at + count) % count;
           const state = i === at ? 'is-current' : i === last ? 'is-leaving' : '';
           return (
             <div
-              key={title}
-              className={`slide on-${tone} ${state}`}
+              key={src}
+              className={`slide ${state}`}
               role="group"
               aria-roledescription="slide"
               aria-label={`${i + 1} of ${count}`}
               aria-hidden={i !== at}
               style={{transform: `translateX(${ahead === count - 1 ? -100 : ahead * 100}%)`}}
             >
-              <div className="slide-text">
-                <h2>{title}</h2>
-                <p>{text}</p>
-                <ButtonLink label={button.label} href={button.href} className="slide-button" />
-              </div>
-              <div className={image.isLogo ? 'slide-picture is-logo' : 'slide-picture'}>
-                <img src={image.src} alt={image.alt} width={image.width} height={image.height} style={{objectPosition: image.position}} />
-              </div>
+              <img src={src} alt={alt} width="1170" height="500" />
             </div>
           );
         })}
