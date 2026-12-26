@@ -29,13 +29,6 @@
   font-weight: 400;
   font-display: swap;
 }
-/* The script lettering of the banner words. */
-@font-face {
-  font-family: 'Cookie';
-  src: url('@fontsource/cookie/files/cookie-latin-400-normal.woff2') format('woff2');
-  font-weight: 400;
-  font-display: swap;
-}
 
 :root {
   --color-paper: #ffffff;
@@ -56,7 +49,6 @@
   --color-yellow-hover: #fde76a;
   --color-rule: oklch(86% 0.02 150);
   --font-display: 'Londrina Solid', 'Segoe UI', 'Selawik', sans-serif;
-  --font-script: 'Cookie', cursive;
   /* Only for the name set beside the tree. */
   --font-brand: 'Londrina Solid', 'Segoe UI', 'Selawik', sans-serif;
   --font-body: 'Segoe UI', 'Selawik', system-ui, sans-serif;
@@ -147,17 +139,11 @@ a:focus-visible, .banner button:focus-visible { outline: 3px solid var(--color-g
 .contact a { text-decoration: underline; }
 
 /* Rolling banner */
-.banner-stage { container-type: inline-size; display: grid; overflow: hidden; background: var(--color-green-deep); }
-/* The words sit beside the photo, not on it, so they never cover a face. */
-.slide { grid-area: 1 / 1; position: relative; display: grid; grid-template-columns: min(62%, 57rem) minmax(0, 1fr); align-items: center; visibility: hidden; color: #ffffff; }
-.slide-photo { width: 100%; }
-/* The logo's colors were chosen for white. */
-.slide-logo { position: absolute; left: var(--gutter); bottom: var(--gutter); width: clamp(5.5rem, 11cqw, 10rem); padding: 0.75rem; border-radius: 0.5rem; background: #ffffff; }
-.slide-words { padding-inline: clamp(1.5rem, 5cqw, 6rem) var(--gutter); }
-.slide-words p { color: var(--color-yellow); font: 400 clamp(2.5rem, 5cqw, 5rem)/1 var(--font-display); }
-.slide-words ul { margin: 0.75rem 0 0; padding: 0; list-style: none; font: 400 clamp(3.25rem, 6.4cqw, 6.5rem)/0.95 var(--font-script); }
-.slide-words li { display: flex; align-items: center; gap: 0.25em; }
-.slide-words li::before { content: ''; width: 0.26em; height: 0.26em; border-radius: 50%; background: var(--color-yellow); }
+.banner { background: var(--color-green-deep); }
+/* The graphics are 1170 pixels wide, so they stop growing before they look soft. */
+.banner-stage { display: grid; max-width: 90rem; margin-inline: auto; overflow: hidden; }
+.slide { grid-area: 1 / 1; visibility: hidden; }
+.slide img { width: 100%; }
 .slide.is-current { visibility: visible; transition: transform 0.9s cubic-bezier(0.65, 0, 0.35, 1); }
 /* The slide going out stays in sight until it has left. */
 .slide.is-leaving { transition: transform 0.9s cubic-bezier(0.65, 0, 0.35, 1), visibility 0s 0.9s; }
@@ -234,9 +220,6 @@ dialog h2 { font-size: 1.5rem; }
 }
 
 @media (max-width: 52rem) {
-  .slide { grid-template-columns: minmax(0, 1fr); align-content: start; }
-  .slide-logo { left: auto; right: var(--gutter); width: clamp(4.75rem, 45cqw - 4.25rem, 7rem); padding: 0.5rem; }
-  .slide-words { padding: 1.75rem var(--gutter); }
   .contact dl, .mission-row, .program-row, .events, .two, .three, .staff-add { grid-template-columns: minmax(0, 1fr); }
   .mission-row { gap: var(--space-xl); }
   .events { gap: var(--space-md); }

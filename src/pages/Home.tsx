@@ -1,35 +1,19 @@
-import advocacySmall from '../assets/banner-advocacy-912.webp';
-import advocacy from '../assets/banner-advocacy-1824.webp';
-import dignitySmall from '../assets/banner-dignity-912.webp';
-import dignity from '../assets/banner-dignity-1824.webp';
-import educationSmall from '../assets/banner-education-912.webp';
-import education from '../assets/banner-education-1824.webp';
-import hopeSmall from '../assets/banner-hope-912.webp';
-import hope from '../assets/banner-hope-1824.webp';
+import advocacy from '../assets/banner-advocacy.webp';
+import dignity from '../assets/banner-dignity.webp';
+import education from '../assets/banner-education.webp';
+import hope from '../assets/banner-hope.webp';
 import logoFull from '../assets/logo-full.webp';
 import {ButtonLink} from '../ButtonLink';
 import {EventList} from '../EventList';
 import {GROCERY_DONATION_URL} from '../links';
 import {RollingBanner, type Slide} from '../RollingBanner';
 
-// Each slide adds a word on top of the ones before it, so the order matters.
+// The words build from one graphic to the next, so the order matters.
 const slides: Slide[] = [
-  {
-    words: ['Dignity'],
-    photo: {src: dignity, small: dignitySmall, alt: 'A woman rests her chin on her hand and looks ahead'},
-  },
-  {
-    words: ['Education', 'Dignity'],
-    photo: {src: education, small: educationSmall, alt: 'A woman speaks into a microphone in a seated audience'},
-  },
-  {
-    words: ['Advocacy', 'Education', 'Dignity'],
-    photo: {src: advocacy, small: advocacySmall, alt: 'A man speaks through a megaphone among people holding signs'},
-  },
-  {
-    words: ['Hope', 'Advocacy', 'Education', 'Dignity'],
-    photo: {src: hope, small: hopeSmall, alt: 'Neighbors of several generations smile together outdoors'},
-  },
+  {src: dignity, alt: 'Promoting Dignity. A woman rests her chin on her hand and looks ahead.'},
+  {src: education, alt: 'Promoting Education and Dignity. A woman speaks into a microphone in a seated audience.'},
+  {src: advocacy, alt: 'Promoting Advocacy, Education and Dignity. A man speaks through a megaphone among people holding signs.'},
+  {src: hope, alt: 'Promoting Hope, Advocacy, Education and Dignity. Neighbors of several generations smile together outdoors.'},
 ];
 
 export function Home() {
