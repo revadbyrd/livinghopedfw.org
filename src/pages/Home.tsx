@@ -24,7 +24,7 @@ export function Home() {
           <h1>Helping Other People Excel</h1>
           <p>Food, support, and advocacy for our neighbors in West Oak Cliff, Dallas.</p>
           <div className="actions">
-            <ButtonLink label="Become a client" href="/feeding-hope-signup" className="button-sun" />
+            <ButtonLink label="Become a client" href="/feeding-hope-signup" className="button-gold" />
             <ButtonLink label="Donate groceries" href={GROCERY_DONATION_URL} className="button-on-green" />
           </div>
         </div>
