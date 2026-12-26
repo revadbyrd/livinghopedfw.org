@@ -57,6 +57,8 @@ begin
   perform pg_temp.expect('visitor', 'update', pg_temp.attempt('update public.feeding_hope_submissions set city = ''X'''), 'denied');
   perform pg_temp.expect('visitor', 'delete', pg_temp.attempt('delete from ' || submissions), 'denied');
   perform pg_temp.expect('visitor', 'staff list', pg_temp.attempt('select 1 from public.staff'), 'denied');
+  perform pg_temp.expect('visitor', 'alerts', pg_temp.attempt('select 1 from private.feeding_hope_alerts'), 'denied');
+  perform pg_temp.expect('visitor', 'ask for alert', pg_temp.attempt('select private.request_feeding_hope_alert()'), 'denied');
   reset role;
 
   -- Two clients each add one record and reach only their own.
@@ -69,6 +71,8 @@ begin
     perform pg_temp.expect(p.who, 'take over', pg_temp.attempt('update public.feeding_hope_submissions set account_id = null'), 'denied');
     perform pg_temp.expect(p.who, 'delete', pg_temp.attempt('delete from public.feeding_hope_submissions'), '0');
     perform pg_temp.expect(p.who, 'staff list', pg_temp.attempt('select 1 from public.staff'), '0');
+    perform pg_temp.expect(p.who, 'alerts', pg_temp.attempt('select 1 from private.feeding_hope_alerts'), 'denied');
+    perform pg_temp.expect(p.who, 'ask for alert', pg_temp.attempt('select private.request_feeding_hope_alert()'), 'denied');
     perform pg_temp.expect(p.who, 'make self staff', pg_temp.attempt(add_staff), 'denied');
     reset role;
   end loop;
