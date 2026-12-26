@@ -180,7 +180,8 @@ a:focus-visible, .banner button:focus-visible { outline: 3px solid var(--color-g
 .event-list { display: grid; gap: var(--space-xl); margin: 0; padding: 0; list-style: none; }
 .event-list :is(h2, h3) { margin-bottom: var(--space-xs); font-size: 2.25rem; line-height: 1.15; }
 .event-list address { margin-top: var(--space-xs); font-style: normal; white-space: pre-line; }
-.event-list .rsvp { margin-top: var(--space-xs); font-weight: 600; overflow-wrap: anywhere; }
+.event-list .event-text { margin-top: var(--space-md); }
+.event-list .rsvp { margin-top: var(--space-md); font-weight: 600; overflow-wrap: anywhere; }
 .event-list a { color: inherit; text-decoration: underline; }
 
 /* Inner pages */

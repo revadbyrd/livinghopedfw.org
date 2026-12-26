@@ -11,7 +11,7 @@ export function EventList({heading: Heading}: {heading: 'h2' | 'h3'}) {
   if (!upcoming.length) return <p>No events are posted right now.</p>;
   return (
     <ul className="event-list">
-      {upcoming.map(({title, start, end, place, rsvpEmail}) => {
+      {upcoming.map(({title, start, end, place, description, rsvpEmail}) => {
         const from = new Date(start);
         const subject = encodeURIComponent(`RSVP: ${title}, ${longDate.format(from)}`);
         return (
@@ -20,6 +20,7 @@ export function EventList({heading: Heading}: {heading: 'h2' | 'h3'}) {
             <p><time dateTime={start}>{day.format(from)}</time></p>
             <p>{time.format(from)} to {time.format(new Date(end))}</p>
             <address>{place}</address>
+            {description && <p className="event-text">{description}</p>}
             {rsvpEmail && <p className="rsvp">RSVP to <a href={`mailto:${rsvpEmail}?subject=${subject}`}>{rsvpEmail}</a></p>}
           </li>
         );
